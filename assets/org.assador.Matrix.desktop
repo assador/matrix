@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=matrix
+Exec=matrix
+Icon=matrix
+Terminal=false
+Categories=Utility;Graphics;
+Comment=Matrix
