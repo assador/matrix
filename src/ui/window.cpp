@@ -1,6 +1,7 @@
 #include "ui/window.hpp"
 #include "ui/ui.hpp"
 #include <gtk/gtk.h>
+#include "core/game_matrix.hpp"
 
 static void check_and_process(AppState* state) {
 	if (state->draft_game_matrix) {
@@ -27,10 +28,10 @@ static void on_draw(
 	cairo_restore(cr);
 
 	for (const auto& gm : state->game_matrices) {
-		draw_game_matrix(cr, *gm);
+		draw_game_matrix(cr, *gm, 0, 0, width, height);
 	}
 	if (state->draft_game_matrix) {
-		draw_game_matrix(cr, *state->draft_game_matrix);
+		draw_game_matrix(cr, *state->draft_game_matrix, 0, 0, width, height);
 	}
 }
 
@@ -67,6 +68,11 @@ void setup_main_window(
 	state.request_redraw = [drawing_area]() {
 		gtk_widget_queue_draw(drawing_area);
 	};
+
+	state.draft_game_matrix = std::make_unique<GameMatrix>(1024, 20);
+	// DEBUG
+	state.draft_game_matrix->print();
+	// END DEBUG
 
 	gtk_window_set_child(
 		GTK_WINDOW(window),

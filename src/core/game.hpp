@@ -1,8 +1,10 @@
 #pragma once
 
+#include "config/config.hpp"
+
 class Game {
 public:
-	double size;
+	Config* config = nullptr;
 
-	explicit Game(double s);
+	explicit Game(Config* cfg = nullptr);
 };

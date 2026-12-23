@@ -2,7 +2,6 @@
 #include <gtk/gtk.h>
 #include "config/config.hpp"
 #include "ui/window.hpp"
-#include "core/game_matrix.hpp"
 
 void AppState::request_quit() {
 	g_application_quit(g_application_get_default());
@@ -29,10 +28,6 @@ void AppState::clear_last() {
 }
 
 int run_application(int argc, char** argv, AppState& state, Config& config) {
-	// DEBUG
-	GameMatrix game_b(1023, 10);
-	game_b.print();
-	// END DEBUG
 	setenv("GDK_BACKEND", "wayland", 1);
 	GtkApplication* app = gtk_application_new(
 		"org.assador.Matrix",

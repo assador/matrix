@@ -12,7 +12,7 @@ GameMatrix::GameMatrix(
 	Segment* current = &root;
 
 	for (unsigned int i = 0; i <= deep; ++i) {
-		auto game = std::make_unique<Game>(size);
+		auto game = std::make_unique<Game>();
 		Game* game_ptr = game.get();
 		games.push_back(std::move(game));
 
@@ -50,7 +50,6 @@ void GameMatrix::print(unsigned int level) const {
 			std::cout
 				<< indent(depth + 1)
 				<< "Game { size: "
-				<< segment.game->size
 				<< " }\n"
 			;
 		} else {

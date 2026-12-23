@@ -7,7 +7,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK4 REQUIRED gtk4)
-pkg_check_modules(LAYER_SHELL REQUIRED gtk4-layer-shell-0)
+pkg_check_modules(LIBRSVG REQUIRED IMPORTED_TARGET librsvg-2.0)
+pkg_check_modules(CAIRO_SVG REQUIRED IMPORTED_TARGET cairo-svg)
 find_package(yaml-cpp REQUIRED)
 
 set(SOURCES
@@ -32,13 +33,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src
 	${CMAKE_CURRENT_BINARY_DIR}
 	${GTK4_INCLUDE_DIRS}
-	${LAYER_SHELL_INCLUDE_DIRS}
 	${EXTRA_INCLUDES}
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
 	${GTK4_LIBRARIES}
-	${LAYER_SHELL_LIBRARIES}
+	PkgConfig::LIBRSVG
+	PkgConfig::CAIRO_SVG
 	${EXTRA_LIBS}
 	yaml-cpp::yaml-cpp
 )

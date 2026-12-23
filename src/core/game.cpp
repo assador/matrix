@@ -1,8 +1,8 @@
 #include "game.hpp"
 
 Game::Game(
-	double s
+	Config* cfg
 ) :
-	size(s)
+	config(cfg)
 {
 }
