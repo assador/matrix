@@ -9,7 +9,11 @@
 ```cpp
 class Matrix {
 public:
-	std::unordered_map<std::size_t, std::any> data;
+	std::unordered_map<
+		std::vector<std::size_t>,
+		std::any,
+		VectorHash
+	> data;
 };
 ```
 

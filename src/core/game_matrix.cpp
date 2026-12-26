@@ -24,9 +24,9 @@ GameMatrix::GameMatrix(
 		current->matrix = matrix_ptr;
 
 		if (i < deep) {
-			current->matrix->data[0] = Segment{};
+			current->matrix->data[std::vector<std::size_t>{0, 0, 0}] = Segment{};
 			current = &std::any_cast<Segment&>(
-				current->matrix->data[0]
+				current->matrix->data[std::vector<std::size_t>{0, 0, 0}]
 			);
 			size /= 2.0;
 		}
@@ -64,25 +64,22 @@ void GameMatrix::print(unsigned int level) const {
 				<< "Matrix {\n"
 			;
 			for (const auto& [index, value] : segment.matrix->data) {
-				std::cout
-					<< indent(depth + 2)
-					<< '['
-					<< index
-					<< "] "
-				;
+				std::cout << indent(depth + 2) << '[';
+
+				for (std::size_t i = 0; i < index.size(); ++i) {
+					if (i > 0)
+						std::cout << ", ";
+					std::cout << index[i];
+				}
+
+				std::cout << "] ";
+
 				if (value.type() == typeid(Segment)) {
 					std::cout << '\n';
-					self(
-						self,
-						std::any_cast<const Segment&>(value),
-						depth + 3
-					);
+					self(self, std::any_cast<const Segment&>(value), depth + 3);
 				} else {
-					std::cout
-						<< "Unknown type: "
-						<< value.type().name()
-						<< '\n'
-					;
+					std::cout << "Unknown type: " << value.type().name()
+							  << '\n';
 				}
 			}
 			std::cout

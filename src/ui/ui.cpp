@@ -62,7 +62,7 @@ void draw_game_matrix(
 		for (const auto& [index, value] : segment.matrix->data) {
 			if (value.type() != typeid(Segment)) continue;
 
-			if (index == 0) {
+			if (index == std::vector<std::size_t>{0, 0, 0}) {
 				lw /= 2;
 				cairo_set_line_width(cr, lw);
 				self(

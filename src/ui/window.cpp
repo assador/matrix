@@ -69,7 +69,7 @@ void setup_main_window(
 		gtk_widget_queue_draw(drawing_area);
 	};
 
-	state.draft_game_matrix = std::make_unique<GameMatrix>(1024, 20);
+	state.draft_game_matrix = std::make_unique<GameMatrix>(1024, 10);
 	// DEBUG
 	state.draft_game_matrix->print();
 	// END DEBUG
